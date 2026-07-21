@@ -91,3 +91,23 @@ Help me configure `django-environ` in `settings.py` and explain how environment 
 ### How I used it
 
 Configured `django-environ` to load application settings from a `.env` file and understood how Django separates sensitive configuration from source code.
+
+---
+
+## Prompt 11
+
+Help me configure Django to use PostgreSQL and explain each setting instead of simply replacing the configuration.
+
+### How I used it
+
+Configured the Django database settings to use PostgreSQL with environment variables and understood the purpose of each configuration option before applying the changes.
+
+---
+
+## Prompt 12
+
+Help me design a custom Django User model for authentication and explain whether to extend `AbstractUser` or `AbstractBaseUser`.
+
+### How I used it
+
+Designed a custom user model using `AbstractUser` to support email-based authentication and user roles while keeping Django's built-in authentication features. The design discussion helped me understand the trade-offs before implementing the model.
