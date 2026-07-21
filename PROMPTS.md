@@ -141,3 +141,13 @@ Help me design the first Test-Driven Development cycle for the user registration
 ### How I used it
 
 Planned the first Red-Green-Refactor cycle by defining the expected behavior of the registration endpoint, organizing the test structure, and writing the first failing API test before implementing any registration logic.
+
+---
+
+## Prompt 16
+
+Help me write the first failing API test for user registration using pytest and Django REST Framework's APIClient while following Test-Driven Development.
+
+### How I used it
+
+Created the first failing API test for the registration endpoint before implementing any application logic. This established the initial Red phase of the TDD workflow.
