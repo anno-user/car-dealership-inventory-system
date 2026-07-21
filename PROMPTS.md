@@ -151,3 +151,13 @@ Help me write the first failing API test for user registration using pytest and 
 ### How I used it
 
 Created the first failing API test for the registration endpoint before implementing any application logic. This established the initial Red phase of the TDD workflow.
+
+---
+
+## Prompt 17
+
+Help me implement the first Red-Green-Refactor cycle for the registration endpoint using Django REST Framework and pytest.
+
+### How I used it
+
+Started with a failing API test for the registration endpoint, implemented only the minimum code required to satisfy the test, and used the resulting test failures to guide the next implementation steps following the TDD workflow.
