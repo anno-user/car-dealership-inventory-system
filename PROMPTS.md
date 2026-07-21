@@ -121,3 +121,23 @@ Help me configure Django to use a custom User model and explain why it must be c
 ### How I used it
 
 Configured Django to use a custom User model before creating application-specific migrations, ensuring the authentication system was built on the correct foundation from the beginning.
+
+---
+
+## Prompt 14
+
+Help me configure pytest and pytest-django for a Django project and explain why they are preferred for Test-Driven Development.
+
+### How I used it
+
+Configured the testing framework using `pytest` and `pytest-django` before implementing any application features. This established the foundation for following the Red-Green-Refactor workflow throughout the project.
+
+---
+
+## Prompt 15
+
+Help me design the first Test-Driven Development cycle for the user registration endpoint instead of generating the implementation directly.
+
+### How I used it
+
+Planned the first Red-Green-Refactor cycle by defining the expected behavior of the registration endpoint, organizing the test structure, and writing the first failing API test before implementing any registration logic.
