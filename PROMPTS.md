@@ -111,3 +111,13 @@ Help me design a custom Django User model for authentication and explain whether
 ### How I used it
 
 Designed a custom user model using `AbstractUser` to support email-based authentication and user roles while keeping Django's built-in authentication features. The design discussion helped me understand the trade-offs before implementing the model.
+
+---
+
+## Prompt 13
+
+Help me configure Django to use a custom User model and explain why it must be created before implementing authentication features.
+
+### How I used it
+
+Configured Django to use a custom User model before creating application-specific migrations, ensuring the authentication system was built on the correct foundation from the beginning.
