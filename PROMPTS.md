@@ -11,3 +11,83 @@ Help me create a transparent AI-assisted development workflow for this placement
 ### How I used it
 
 Established a workflow where AI acted as a mentor for architecture, code reviews, debugging, and explanations while I implemented and understood the code before integrating it into the project.
+
+---
+
+## Prompt 2
+
+Help me initialize the project repository, folder structure, Git workflow, and documentation for a Django and React full-stack application.
+
+### How I used it
+
+Created the initial project structure, configured Git, added the base documentation files, and established the development workflow before implementing any application features.
+
+---
+
+## Prompt 3
+
+Help me initialize the Django backend project with a clean project structure for a full-stack application.
+
+### How I used it
+
+Created the virtual environment, initialized the Django project, verified the development server, and established the backend foundation before adding any application-specific functionality.
+
+---
+
+## Prompt 4
+
+Why should the Django project package be named `config` instead of using the project name?
+
+### How I used it
+
+Chose `config` as the Django project package to clearly separate framework configuration from application-specific code and follow common Django project conventions.
+
+---
+
+## Prompt 5
+
+Help me configure PostgreSQL with Docker for a Django project and explain how to manage environment variables securely.
+
+### How I used it
+
+Configured PostgreSQL using Docker, created environment variable files, and prepared the Django project for secure configuration management.
+
+---
+
+## Prompt 6
+
+Help me troubleshoot why Docker Compose could not connect to the Docker daemon while setting up PostgreSQL.
+
+### How I used it
+
+Verified that the Docker CLI was installed, identified that the Docker Engine was not running, and confirmed the correct steps to start Docker Desktop before launching the PostgreSQL container.
+
+---
+
+## Prompt 7
+
+Help me troubleshoot Docker Desktop, Docker contexts, and Docker Compose while setting up PostgreSQL for the project.
+
+### How I used it
+
+Verified the Docker Engine was running, reviewed Docker contexts, and validated the Docker Compose setup before configuring the database service.
+
+---
+
+## Prompt 9
+
+Help me configure Django to use PostgreSQL with environment variables and explain how the configuration works.
+
+### How I used it
+
+Configured Django to load database settings from environment variables using `django-environ` and connected the application to the PostgreSQL database.
+
+---
+
+## Prompt 10
+
+Help me configure `django-environ` in `settings.py` and explain how environment variables are loaded.
+
+### How I used it
+
+Configured `django-environ` to load application settings from a `.env` file and understood how Django separates sensitive configuration from source code.
