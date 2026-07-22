@@ -191,3 +191,13 @@ Help me implement duplicate email validation for user registration using Django 
 ### How I used it
 
 Started by writing a failing test for duplicate email registration. Instead of catching a database exception, I implemented field-level validation in the serializer using `validate_email()`, allowing Django REST Framework to return a proper `400 Bad Request` response.
+
+---
+
+## Prompt 21
+
+Help me implement JWT-based user login in Django REST Framework using Simple JWT while following the Test-Driven Development workflow.
+
+### How I used it
+
+Started with a failing login test, implemented a dedicated login serializer that authenticates the user and generates JWT access and refresh tokens, then kept the API view responsible only for request handling and response generation.

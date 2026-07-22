@@ -29,3 +29,39 @@ def test_user_can_login_successfully():
     )
 
     assert response.status_code == 200
+
+@pytest.mark.django_db
+def test_login_fails_with_wrong_password():
+    User.objects.create_user(
+        username="john@example.com",
+        email="john@example.com",
+        password="Password@123",
+    )
+
+    client = APIClient()
+
+    response = client.post(
+        "/api/auth/login/",
+        {
+            "email": "john@example.com",
+            "password": "WrongPassword",
+        },
+        format="json",
+    )
+
+    assert response.status_code == 400
+
+@pytest.mark.django_db
+def test_login_fails_when_user_does_not_exist():
+    client = APIClient()
+
+    response = client.post(
+        "/api/auth/login/",
+        {
+            "email": "unknown@example.com",
+            "password": "Password@123",
+        },
+        format="json",
+    )
+
+    assert response.status_code == 400
