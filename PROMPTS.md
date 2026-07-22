@@ -312,3 +312,13 @@ Help me implement the vehicle restock endpoint using Django REST Framework while
 ### How I used it
 
 Implemented administrator-only vehicle restocking using a dedicated serializer for input validation, a service layer for inventory updates, and comprehensive tests covering successful restocking, unauthorized access, and invalid quantities.
+
+---
+
+## Prompt 33
+
+Help me add OpenAPI documentation to my Django REST Framework project using drf-spectacular.
+
+### How I used it
+
+Configured automatic OpenAPI schema generation and Swagger UI to document and test the backend APIs before starting frontend development.
