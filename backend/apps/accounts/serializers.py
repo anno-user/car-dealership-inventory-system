@@ -1,6 +1,9 @@
 from django.contrib.auth import get_user_model
 
 from rest_framework import serializers
+from django.contrib.auth import authenticate
+
+from rest_framework_simplejwt.tokens import RefreshToken
 
 User = get_user_model()
 
@@ -43,3 +46,42 @@ class RegisterSerializer(serializers.ModelSerializer):
             )
 
         return value
+
+
+
+
+
+class LoginSerializer(serializers.Serializer):
+    email = serializers.EmailField(required=True)
+    password = serializers.CharField(
+        required=True,
+        write_only=True,
+    )
+
+    def validate(self, attrs):
+        email = attrs["email"]
+        password = attrs["password"]
+
+        user = authenticate(
+            username=email,
+            password=password,
+        )
+
+        if user is None:
+            raise serializers.ValidationError(
+                "Invalid email or password."
+            )
+
+        refresh = RefreshToken.for_user(user)
+
+        return {
+            "access": str(refresh.access_token),
+            "refresh": str(refresh),
+            "user": {
+                "id": user.id,
+                "email": user.email,
+                "first_name": user.first_name,
+                "last_name": user.last_name,
+                "role": user.role,
+            },
+        }
