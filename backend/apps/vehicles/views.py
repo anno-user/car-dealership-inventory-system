@@ -1,9 +1,14 @@
 from rest_framework import viewsets
+from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
-from .permissions import IsAdminUserRole
-from .models import Vehicle
-from .serializers import VehicleSerializer
+from rest_framework.response import Response
+
 from .filters import VehicleFilter
+from .models import Vehicle
+from .permissions import IsAdminUserRole
+from .serializers import VehicleSerializer
+from .services import VehicleService
+
 
 class VehicleViewSet(viewsets.ModelViewSet):
     queryset = Vehicle.objects.all()
@@ -19,3 +24,18 @@ class VehicleViewSet(viewsets.ModelViewSet):
             ]
 
         return [permission() for permission in self.permission_classes]
+
+    @action(
+        detail=True,
+        methods=["post"],
+    )
+    def purchase(self, request, pk=None):
+        vehicle = self.get_object()
+
+        VehicleService.purchase(vehicle)
+
+        return Response(
+            {
+                "message": "Vehicle purchased successfully."
+            }
+        )
