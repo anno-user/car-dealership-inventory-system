@@ -262,3 +262,13 @@ Help me verify the vehicle listing endpoint using Test-Driven Development.
 ### How I used it
 
 Added a test for the authenticated vehicle listing endpoint to verify that the existing DRF ModelViewSet implementation correctly returns all available vehicles without requiring additional production code.
+
+---
+
+## Prompt 28
+
+Help me implement vehicle filtering in Django REST Framework using django-filter while following Test-Driven Development.
+
+### How I used it
+
+Discussed different approaches for implementing search and selected django-filter to support filtering by make, model, category, and price range with minimal custom code.
