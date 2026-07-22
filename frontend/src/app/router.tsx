@@ -6,7 +6,7 @@ import DashboardLayout from "../layouts/DashboardLayout";
 import DashboardPage from "../pages/DashboardPage";
 import LoginPage from "../pages/LoginPage";
 import ProtectedRoute from "../features/auth/ProtectedRoute";
-
+import VehiclePage from "../features/vehicles/pages/VehiclePage";
 export const router = createBrowserRouter([
     {
         element: <AuthLayout />,
@@ -28,6 +28,13 @@ export const router = createBrowserRouter([
                 path: "/",
                 element: <DashboardPage />,
             },
+            {
+
+              path: "/vehicles",
+
+              element: <VehiclePage />,
+
+            }
         ],
     },
 ]);

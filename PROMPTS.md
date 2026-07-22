@@ -342,3 +342,11 @@ Help me design reusable React UI components for my frontend instead of duplicati
 ### How I used it
 
 Created reusable Button, Input, Card, Spinner, and EmptyState components and refactored the login page to use them as the foundation for the rest of the application.
+
+## Prompt 36
+
+Help me build the React frontend for the vehicle management module that integrates with my Django REST Framework backend.
+
+### How I used it
+
+Implemented vehicle listing, search, create, edit, delete, purchase, and restock features using React Query, Axios, and a feature-based folder structure. This included integrating custom DRF actions and automatic cache invalidation after mutations.
