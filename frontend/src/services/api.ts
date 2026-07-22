@@ -1,10 +1,25 @@
 import axios from "axios";
 
+import { AuthService } from "./auth";
+
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_URL,
     headers: {
         "Content-Type": "application/json",
     },
 });
+
+api.interceptors.request.use(
+    (config) => {
+        const token = AuthService.getAccessToken();
+
+        if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
+        }
+
+        return config;
+    },
+    (error) => Promise.reject(error),
+);
 
 export default api;
