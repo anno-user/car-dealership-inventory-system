@@ -241,3 +241,14 @@ Help me implement the vehicle creation endpoint using Django REST Framework whil
 ### How I used it
 
 Started with a failing test for authenticated vehicle creation, then implemented the minimum API using a ModelSerializer and CreateAPIView. Discussed why generic views were appropriate for CRUD operations.
+
+
+---
+
+## Prompt 26
+
+Help me refactor the vehicle CRUD API from a CreateAPIView to a ModelViewSet while preserving the existing behavior.
+
+### How I used it
+
+Refactored the vehicle API to use Django REST Framework's ModelViewSet and DefaultRouter to simplify CRUD endpoint management and reduce boilerplate without changing functionality.
