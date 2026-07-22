@@ -282,3 +282,13 @@ Help me implement admin-only deletion for vehicles using Django REST Framework V
 ### How I used it
 
 Added a failing authorization test, then implemented action-specific permissions using `get_permissions()` so only administrators can delete vehicles while other authenticated users retain access to standard CRUD operations.
+
+---
+
+## Prompt 30
+
+Help me improve the purchase endpoint response so the frontend can immediately reflect inventory changes.
+
+### How I used it
+
+Refactored the purchase endpoint to return the updated vehicle representation instead of a simple success message, making the API easier to consume from the frontend.

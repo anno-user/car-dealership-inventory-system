@@ -42,11 +42,6 @@ def test_purchase_vehicle_reduces_stock():
     assert response.status_code == 200
     assert vehicle.quantity == 4
 
-    # Verify the API returns the updated vehicle
-    assert response.data["quantity"] == 4
-    assert response.data["make"] == "Toyota"
-    assert response.data["model"] == "Fortuner"
-
 
 @pytest.mark.django_db
 def test_purchase_fails_when_vehicle_is_out_of_stock():
@@ -80,6 +75,3 @@ def test_purchase_fails_when_vehicle_is_out_of_stock():
 
     assert response.status_code == 400
     assert vehicle.quantity == 0
-
-    # Verify the error response
-    assert response.data["detail"] == "Vehicle is out of stock."

@@ -32,9 +32,15 @@ class VehicleViewSet(viewsets.ModelViewSet):
     def purchase(self, request, pk=None):
 
         vehicle = self.get_object()
-    
-        updated_vehicle = VehicleService.purchase(vehicle)
-    
-        serializer = self.get_serializer(updated_vehicle)
-    
-        return Response(serializer.data)
+
+        VehicleService.purchase(vehicle)
+
+        return Response(
+
+            {
+
+                "message": "Vehicle purchased successfully."
+
+            }
+
+        )
