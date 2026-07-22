@@ -6,14 +6,14 @@ import Button from "../../../components/ui/Button";
 import SearchBar from "../components/SearchBar";
 import VehicleTable from "../components/VehicleTable";
 import VehicleModal from "../components/VehicleModal";
-
+import RestockModal from "../components/RestockModal";
 import { useVehicles } from "../hooks/useVehicles";
 import { useCreateVehicle } from "../hooks/useCreateVehicle";
 import { useUpdateVehicle } from "../hooks/useUpdateVehicle";
 import { useDeleteVehicle } from "../hooks/useDeleteVehicle";
 import { usePurchaseVehicle } from "../hooks/usePurchaseVehicle";
 import { useRestockVehicle } from "../hooks/useRestockVehicle";
-
+import ConfirmModal from "../../../components/ui/ConfirmModal";
 import type { Vehicle, VehiclePayload } from "../types";
 
 export default function VehiclePage() {
@@ -28,6 +28,10 @@ export default function VehiclePage() {
     const [search, setSearch] = useState("");
     const [showModal, setShowModal] = useState(false);
     const [editingVehicle, setEditingVehicle] =
+        useState<Vehicle | null>(null);
+    const [vehicleToDelete, setVehicleToDelete] =
+    useState<Vehicle | null>(null);
+    const [vehicleToRestock, setVehicleToRestock] =
         useState<Vehicle | null>(null);
 
     const filteredVehicles =
@@ -92,30 +96,24 @@ export default function VehiclePage() {
                     setShowModal(true);
                 }}
                 onDelete={(id) => {
-                    if (
-                        window.confirm(
-                            "Delete this vehicle?"
-                        )
-                    ) {
-                        deleteVehicle.mutate(id);
+                    const vehicle = filteredVehicles.find(
+                        (v) => v.id === id
+                    );
+                
+                    if (vehicle) {
+                        setVehicleToDelete(vehicle);
                     }
                 }}
                 onPurchase={(id) => {
                     purchaseVehicle.mutate(id);
                 }}
                 onRestock={(id) => {
-                    const quantity = Number(
-                        window.prompt(
-                            "Enter quantity:",
-                            "1"
-                        )
+                    const vehicle = filteredVehicles.find(
+                        (v) => v.id === id
                     );
-
-                    if (quantity > 0) {
-                        restockVehicle.mutate({
-                            id,
-                            quantity,
-                        });
+                
+                    if (vehicle) {
+                        setVehicleToRestock(vehicle);
                     }
                 }}
             />
@@ -128,6 +126,47 @@ export default function VehiclePage() {
                     setEditingVehicle(null);
                 }}
                 onSubmit={handleSubmit}
+            />
+            <ConfirmModal
+                open={!!vehicleToDelete}
+                title="Delete Vehicle"
+                message={`Are you sure you want to delete "${vehicleToDelete?.make} ${vehicleToDelete?.model}"? This action cannot be undone.`}
+                loading={deleteVehicle.isPending}
+                onClose={() => setVehicleToDelete(null)}
+                onConfirm={() => {
+                    if (!vehicleToDelete) return;
+                
+                    deleteVehicle.mutate(vehicleToDelete.id, {
+                        onSuccess: () => {
+                            setVehicleToDelete(null);
+                        },
+                    });
+                }}
+            />
+            <RestockModal
+                open={!!vehicleToRestock}
+                vehicleName={
+                    vehicleToRestock
+                        ? `${vehicleToRestock.make} ${vehicleToRestock.model}`
+                        : ""
+                }
+                loading={restockVehicle.isPending}
+                onClose={() => setVehicleToRestock(null)}
+                onSubmit={(quantity) => {
+                    if (!vehicleToRestock) return;
+                
+                    restockVehicle.mutate(
+                        {
+                            id: vehicleToRestock.id,
+                            quantity,
+                        },
+                        {
+                            onSuccess: () => {
+                                setVehicleToRestock(null);
+                            },
+                        }
+                    );
+                }}
             />
         </>
     );

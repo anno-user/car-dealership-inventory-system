@@ -363,3 +363,18 @@ Implement a production-style current user flow using a dedicated `/api/auth/me/`
 - Implemented role-based UI by showing Restock and Delete actions only to administrators.
 - Kept authentication and authorization separate by continuing to use JWT only for authentication while retrieving user profile data from the backend.
 - Fixed the logout flow by redirecting users to the login page after clearing authentication tokens.
+
+
+## Prompt 38
+
+Improve the frontend user experience of the Car Dealership Inventory System by replacing browser dialogs with reusable UI components and implementing consistent user feedback.
+
+### How I used it
+
+- Refactored the vehicle management workflow to use reusable modal components instead of browser dialogs.
+- Created a reusable `ConfirmModal` component for delete confirmations.
+- Added a dedicated `RestockModal` with form validation for inventory updates.
+- Integrated `react-hot-toast` to provide success and error notifications across all vehicle mutations.
+- Standardized React Query mutation hooks to invalidate cached vehicle data and display toast notifications on success and failure.
+- Improved the dashboard by adding statistics cards, recent vehicles, and quick actions using existing APIs.
+- Continued following a feature-based architecture and reusable UI component design.

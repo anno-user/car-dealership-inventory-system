@@ -2,8 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 
 import AuthLayout from "../layouts/AuthLayout";
 import DashboardLayout from "../layouts/DashboardLayout";
-
-import DashboardPage from "../pages/DashboardPage";
+import DashboardPage from "../features/dashboard/pages/DashboardPage";
 import LoginPage from "../pages/LoginPage";
 import ProtectedRoute from "../features/auth/ProtectedRoute";
 import VehiclePage from "../features/vehicles/pages/VehiclePage";
