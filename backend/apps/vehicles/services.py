@@ -15,3 +15,15 @@ class VehicleService:
         vehicle.save(update_fields=["quantity"])
 
         return vehicle
+
+    @staticmethod
+    def restock(vehicle: Vehicle, quantity: int) -> Vehicle:
+        if quantity <= 0:
+            raise ValidationError(
+                {"detail": "Restock quantity must be greater than zero."}
+            )
+    
+        vehicle.quantity += quantity
+        vehicle.save(update_fields=["quantity"])
+    
+        return vehicle

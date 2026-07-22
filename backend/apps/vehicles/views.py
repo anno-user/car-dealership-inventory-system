@@ -44,3 +44,27 @@ class VehicleViewSet(viewsets.ModelViewSet):
             }
 
         )
+
+    @action(
+    detail=True,
+    methods=["post"],
+)
+    def restock(self, request, pk=None):
+        if request.user.role != "ADMIN":
+            return Response(
+                {"detail": "You do not have permission to perform this action."},
+                status=403,
+            )
+    
+        vehicle = self.get_object()
+    
+        quantity = request.data.get("quantity", 0)
+    
+        updated_vehicle = VehicleService.restock(
+            vehicle,
+            int(quantity),
+        )
+    
+        serializer = self.get_serializer(updated_vehicle)
+    
+        return Response(serializer.data)
