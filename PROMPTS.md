@@ -221,3 +221,23 @@ Help me organize the Vehicles application using a scalable Django structure befo
 ### How I used it
 
 Created a dedicated application with separate modules for serializers, services, permissions, URLs, and tests to keep the project maintainable as more inventory features are added.
+
+---
+
+## Prompt 24
+
+Help me design the Vehicle model for a car dealership inventory system using Django.
+
+### How I used it
+
+Discussed the required fields, appropriate Django model field types, and category choices before implementing the model and admin configuration.
+
+---
+
+## Prompt 25
+
+Help me implement the vehicle creation endpoint using Django REST Framework while following Test-Driven Development.
+
+### How I used it
+
+Started with a failing test for authenticated vehicle creation, then implemented the minimum API using a ModelSerializer and CreateAPIView. Discussed why generic views were appropriate for CRUD operations.
