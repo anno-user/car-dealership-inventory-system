@@ -18,3 +18,7 @@ class RegisterView(generics.CreateAPIView):
             serializer.data,
             status=status.HTTP_201_CREATED,
         )
+
+class LoginView(APIView):
+    def post(self, request):
+        return Response(status=status.HTTP_200_OK)
