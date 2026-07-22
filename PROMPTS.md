@@ -252,3 +252,13 @@ Help me refactor the vehicle CRUD API from a CreateAPIView to a ModelViewSet whi
 ### How I used it
 
 Refactored the vehicle API to use Django REST Framework's ModelViewSet and DefaultRouter to simplify CRUD endpoint management and reduce boilerplate without changing functionality.
+
+---
+
+## Prompt 27
+
+Help me verify the vehicle listing endpoint using Test-Driven Development.
+
+### How I used it
+
+Added a test for the authenticated vehicle listing endpoint to verify that the existing DRF ModelViewSet implementation correctly returns all available vehicles without requiring additional production code.
