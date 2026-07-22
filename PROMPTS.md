@@ -272,3 +272,13 @@ Help me implement vehicle filtering in Django REST Framework using django-filter
 ### How I used it
 
 Discussed different approaches for implementing search and selected django-filter to support filtering by make, model, category, and price range with minimal custom code.
+
+---
+
+## Prompt 29
+
+Help me implement admin-only deletion for vehicles using Django REST Framework ViewSets.
+
+### How I used it
+
+Added a failing authorization test, then implemented action-specific permissions using `get_permissions()` so only administrators can delete vehicles while other authenticated users retain access to standard CRUD operations.
