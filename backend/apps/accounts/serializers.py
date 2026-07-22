@@ -6,6 +6,15 @@ User = get_user_model()
 
 
 class RegisterSerializer(serializers.ModelSerializer):
+    email = serializers.EmailField(required=True)
+    password = serializers.CharField(
+        write_only=True,
+        required=True,
+    )
+
+    first_name = serializers.CharField(required=True)
+
+    last_name = serializers.CharField(required=True)
     class Meta:
         model = User
         fields = (
@@ -32,5 +41,5 @@ class RegisterSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 "A user with this email already exists."
             )
-    
+
         return value
