@@ -2,6 +2,9 @@ import { FormEvent, useState } from "react";
 
 import { useLogin } from "../features/auth/hooks/useLogin";
 import { useNavigate } from "react-router-dom";
+import Card from "../components/ui/Card";
+import Input from "../components/ui/Input";
+import Button from "../components/ui/Button";
 
 export default function LoginPage() {
     const navigate = useNavigate();
@@ -27,58 +30,75 @@ export default function LoginPage() {
     };
 
     return (
+
         <div
+
             style={{
-                width: "350px",
+
+                maxWidth: "400px",
+
                 margin: "100px auto",
+
             }}
+
         >
+
             <h1>Login</h1>
 
-            <form onSubmit={handleSubmit}>
-                <div style={{ marginBottom: "16px" }}>
-                    <label>Email</label>
+            <Card>
 
-                    <input
+                <form onSubmit={handleSubmit}>
+
+                    <Input
+
+                        label="Email"
+
                         type="email"
+
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        style={{
-                            width: "100%",
-                            padding: "8px",
-                        }}
+
+                        onChange={(e) =>
+
+                            setEmail(e.target.value)
+
+                        }
+
                     />
-                </div>
 
-                <div style={{ marginBottom: "16px" }}>
-                    <label>Password</label>
+                    <Input
 
-                    <input
+                        label="Password"
+
                         type="password"
+
                         value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        style={{
-                            width: "100%",
-                            padding: "8px",
-                        }}
+
+                        onChange={(e) =>
+
+                            setPassword(e.target.value)
+
+                        }
+
                     />
-                </div>
 
-                <button
-                    type="submit"
-                    disabled={loginMutation.isPending}
-                >
-                    {loginMutation.isPending
-                        ? "Signing In..."
-                        : "Sign In"}
-                </button>
+                    <Button
 
-                {loginMutation.isError && (
-                    <p style={{ color: "red" }}>
-                        Login failed.
-                    </p>
-                )}
-            </form>
+                        type="submit"
+
+                        loading={loginMutation.isPending}
+
+                    >
+
+                        Sign In
+
+                    </Button>
+
+                </form>
+
+            </Card>
+
         </div>
+
     );
+
 }

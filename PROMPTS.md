@@ -322,3 +322,23 @@ Help me add OpenAPI documentation to my Django REST Framework project using drf-
 ### How I used it
 
 Configured automatic OpenAPI schema generation and Swagger UI to document and test the backend APIs before starting frontend development.
+
+---
+
+## Prompt 34
+
+Help me implement frontend authentication using React, React Query, Axios, and JWT.
+
+### How I used it
+
+Designed and implemented a feature-based authentication module with React Context, AuthService, protected routes, Axios interceptors, login hooks, and JWT token management while keeping responsibilities separated between hooks, pages, and services.
+
+---
+
+## Prompt 35
+
+Help me design reusable React UI components for my frontend instead of duplicating markup across pages.
+
+### How I used it
+
+Created reusable Button, Input, Card, Spinner, and EmptyState components and refactored the login page to use them as the foundation for the rest of the application.
