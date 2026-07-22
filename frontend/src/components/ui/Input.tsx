@@ -6,22 +6,18 @@ type Props = InputHTMLAttributes<HTMLInputElement> & {
 
 export default function Input({
     label,
+    className = "",
     ...props
 }: Props) {
     return (
-        <div
-            style={{
-                marginBottom: "16px",
-            }}
-        >
-            <label>{label}</label>
+        <div className="space-y-2">
+            <label className="block text-sm font-medium text-gray-700">
+                {label}
+            </label>
 
             <input
                 {...props}
-                style={{
-                    width: "100%",
-                    padding: "8px",
-                }}
+                className={`w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 outline-none transition focus:border-black ${className}`}
             />
         </div>
     );

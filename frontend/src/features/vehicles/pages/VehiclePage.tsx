@@ -1,14 +1,20 @@
 import { useState } from "react";
 
-import VehicleForm from "../components/VehicleForm";
-import { useCreateVehicle } from "../hooks/useCreateVehicle";
-import { useDeleteVehicle } from "../hooks/useDeleteVehicle";
-import { useUpdateVehicle } from "../hooks/useUpdateVehicle";
-import { useVehicles } from "../hooks/useVehicles";
+import PageHeader from "../../../components/ui/PageHeader";
+import Button from "../../../components/ui/Button";
 
-import type { Vehicle } from "../types";
+import SearchBar from "../components/SearchBar";
+import VehicleTable from "../components/VehicleTable";
+import VehicleModal from "../components/VehicleModal";
+
+import { useVehicles } from "../hooks/useVehicles";
+import { useCreateVehicle } from "../hooks/useCreateVehicle";
+import { useUpdateVehicle } from "../hooks/useUpdateVehicle";
+import { useDeleteVehicle } from "../hooks/useDeleteVehicle";
 import { usePurchaseVehicle } from "../hooks/usePurchaseVehicle";
 import { useRestockVehicle } from "../hooks/useRestockVehicle";
+
+import type { Vehicle, VehiclePayload } from "../types";
 
 export default function VehiclePage() {
     const { data, isLoading, error } = useVehicles();
@@ -18,8 +24,11 @@ export default function VehiclePage() {
     const deleteVehicle = useDeleteVehicle();
     const purchaseVehicle = usePurchaseVehicle();
     const restockVehicle = useRestockVehicle();
+
     const [search, setSearch] = useState("");
-    const [editingVehicle, setEditingVehicle] = useState<Vehicle | null>(null);
+    const [showModal, setShowModal] = useState(false);
+    const [editingVehicle, setEditingVehicle] =
+        useState<Vehicle | null>(null);
 
     const filteredVehicles =
         data?.filter((vehicle) =>
@@ -28,154 +37,98 @@ export default function VehiclePage() {
                 .includes(search.toLowerCase())
         ) ?? [];
 
-    if (isLoading) {
-        return <h2>Loading vehicles...</h2>;
-    }
+    const handleSubmit = (formData: VehiclePayload) => {
+        if (editingVehicle) {
+            updateVehicle.mutate(
+                {
+                    id: editingVehicle.id,
+                    data: formData,
+                },
+                {
+                    onSuccess: () => {
+                        setEditingVehicle(null);
+                        setShowModal(false);
+                    },
+                }
+            );
+        } else {
+            createVehicle.mutate(formData, {
+                onSuccess: () => {
+                    setShowModal(false);
+                },
+            });
+        }
+    };
 
-    if (error) {
-        return <h2>Failed to load vehicles.</h2>;
-    }
+    if (isLoading) return <h2>Loading vehicles...</h2>;
+
+    if (error) return <h2>Failed to load vehicles.</h2>;
 
     return (
-        <div style={{ padding: 20 }}>
-            <h1>Vehicles</h1>
+        <>
+            <PageHeader
+                title="Vehicle Management"
+                action={
+                    <Button
+                        onClick={() => {
+                            setEditingVehicle(null);
+                            setShowModal(true);
+                        }}
+                    >
+                        + Add Vehicle
+                    </Button>
+                }
+            />
 
-            <VehicleForm
-                initialData={
-                    editingVehicle
-                        ? {
-                              make: editingVehicle.make,
-                              model: editingVehicle.model,
-                              category: editingVehicle.category,
-                              price: editingVehicle.price,
-                              quantity: editingVehicle.quantity,
-                          }
-                        : undefined
-                }
-                buttonText={
-                    editingVehicle ? "Update Vehicle" : "Add Vehicle"
-                }
-                onSubmit={(data) => {
-                    if (editingVehicle) {
-                        updateVehicle.mutate(
-                            {
-                                id: editingVehicle.id,
-                                data,
-                            },
-                            {
-                                onSuccess: () => {
-                                    setEditingVehicle(null);
-                                },
-                            }
-                        );
-                    } else {
-                        createVehicle.mutate(data);
+            <SearchBar
+                value={search}
+                onChange={setSearch}
+            />
+
+            <VehicleTable
+                vehicles={filteredVehicles}
+                onEdit={(vehicle) => {
+                    setEditingVehicle(vehicle);
+                    setShowModal(true);
+                }}
+                onDelete={(id) => {
+                    if (
+                        window.confirm(
+                            "Delete this vehicle?"
+                        )
+                    ) {
+                        deleteVehicle.mutate(id);
+                    }
+                }}
+                onPurchase={(id) => {
+                    purchaseVehicle.mutate(id);
+                }}
+                onRestock={(id) => {
+                    const quantity = Number(
+                        window.prompt(
+                            "Enter quantity:",
+                            "1"
+                        )
+                    );
+
+                    if (quantity > 0) {
+                        restockVehicle.mutate({
+                            id,
+                            quantity,
+                        });
                     }
                 }}
             />
 
-            <input
-                type="text"
-                placeholder="Search by make or model..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                style={{
-                    padding: "8px",
-                    marginBottom: "16px",
-                    width: "300px",
+            <VehicleModal
+                open={showModal}
+                editingVehicle={editingVehicle}
+                onClose={() => {
+                    setShowModal(false);
+                    setEditingVehicle(null);
                 }}
+                onSubmit={handleSubmit}
             />
-
-            <table
-                border={1}
-                cellPadding={10}
-                style={{
-                    borderCollapse: "collapse",
-                    width: "100%",
-                }}
-            >
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Make</th>
-                        <th>Model</th>
-                        <th>Category</th>
-                        <th>Price</th>
-                        <th>Quantity</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {filteredVehicles.map((vehicle) => (
-                        <tr key={vehicle.id}>
-                            <td>{vehicle.id}</td>
-                            <td>{vehicle.make}</td>
-                            <td>{vehicle.model}</td>
-                            <td>{vehicle.category}</td>
-                            <td>${vehicle.price}</td>
-                            <td>{vehicle.quantity}</td>
-                            <td>
-                                <button
-                                    onClick={() => setEditingVehicle(vehicle)}
-                                >
-                                    Edit
-                                </button>
-                                                
-                                <button
-                                    onClick={() => {
-                                        if (window.confirm("Delete this vehicle?")) {
-                                            deleteVehicle.mutate(vehicle.id);
-                                        }
-                                    }}
-                                    style={{ marginLeft: 8 }}
-                                >
-                                    Delete
-                                </button>
-                                
-                                <button
-                                    onClick={() => purchaseVehicle.mutate(vehicle.id)}
-                                    style={{ marginLeft: 8 }}
-                                >
-                                    Purchase
-                                </button>
-                                
-                                <button
-                                    onClick={() => {
-                                        const quantity = Number(
-                                            window.prompt("Quantity to restock:", "1")
-                                        );
-                                    
-                                        if (quantity > 0) {
-                                            restockVehicle.mutate({
-                                                id: vehicle.id,
-                                                quantity,
-                                            });
-                                        }
-                                    }}
-                                    style={{ marginLeft: 8 }}
-                                >
-                                    Restock
-                                </button>
-                            </td>
-                        </tr>
-                    ))}
-
-                    {filteredVehicles.length === 0 && (
-                        <tr>
-                            <td
-                                colSpan={7}
-                                style={{
-                                    textAlign: "center",
-                                    padding: "20px",
-                                }}
-                            >
-                                No vehicles found.
-                            </td>
-                        </tr>
-                    )}
-                </tbody>
-            </table>
-        </div>
+        </>
     );
 }
