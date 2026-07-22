@@ -201,3 +201,13 @@ Help me implement JWT-based user login in Django REST Framework using Simple JWT
 ### How I used it
 
 Started with a failing login test, implemented a dedicated login serializer that authenticates the user and generates JWT access and refresh tokens, then kept the API view responsible only for request handling and response generation.
+
+---
+
+## Prompt 22
+
+Help me identify important negative test cases for JWT login using Django REST Framework.
+
+### How I used it
+
+Reviewed common authentication failure scenarios and added tests to verify that login fails with an incorrect password or a non-existent user while returning appropriate validation errors.
