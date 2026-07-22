@@ -161,3 +161,23 @@ Help me implement the first Red-Green-Refactor cycle for the registration endpoi
 ### How I used it
 
 Started with a failing API test for the registration endpoint, implemented only the minimum code required to satisfy the test, and used the resulting test failures to guide the next implementation steps following the TDD workflow.
+
+---
+
+## Prompt 18
+
+Help me refactor the registration implementation by moving business logic from the API view into a Django REST Framework serializer while preserving the existing behavior.
+
+### How I used it
+
+Refactored the registration flow to keep the API view focused on request handling and delegated user creation responsibilities to a serializer. This improved the separation of concerns without changing the externally observable behavior.
+
+---
+
+## Prompt 19
+
+Help me refactor the registration feature by moving user creation logic from the API view into a Django REST Framework serializer while preserving the existing behavior.
+
+### How I used it
+
+Refactored the registration flow by moving user creation logic into a serializer using the `create()` method and Django's `create_user()` API. This improved separation of concerns while keeping all existing tests passing.
