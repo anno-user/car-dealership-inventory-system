@@ -292,3 +292,13 @@ Help me improve the purchase endpoint response so the frontend can immediately r
 ### How I used it
 
 Refactored the purchase endpoint to return the updated vehicle representation instead of a simple success message, making the API easier to consume from the frontend.
+
+---
+
+## Prompt 31
+
+Help me implement the vehicle restock endpoint using a service layer while following Test-Driven Development.
+
+### How I used it
+
+Started with a failing test for vehicle restocking, implemented the business logic in a dedicated service class, reused DRF action-based routing, and validated both administrator authorization and restock quantity.

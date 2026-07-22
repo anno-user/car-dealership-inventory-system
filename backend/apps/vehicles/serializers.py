@@ -14,3 +14,6 @@ class VehicleSerializer(serializers.ModelSerializer):
             "price",
             "quantity",
         )
+
+class RestockSerializer(serializers.Serializer):
+    quantity = serializers.IntegerField(min_value=1)

@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from .filters import VehicleFilter
 from .models import Vehicle
 from .permissions import IsAdminUserRole
-from .serializers import VehicleSerializer
+from .serializers import VehicleSerializer,RestockSerializer
 from .services import VehicleService
 
 
@@ -17,14 +17,14 @@ class VehicleViewSet(viewsets.ModelViewSet):
     filterset_class = VehicleFilter
 
     def get_permissions(self):
-        if self.action == "destroy":
+        if self.action in ["destroy", "restock"]:
             return [
                 IsAuthenticated(),
                 IsAdminUserRole(),
             ]
 
         return [permission() for permission in self.permission_classes]
-
+    
     @action(
         detail=True,
         methods=["post"],
@@ -48,23 +48,18 @@ class VehicleViewSet(viewsets.ModelViewSet):
     @action(
     detail=True,
     methods=["post"],
-)
+    )
     def restock(self, request, pk=None):
-        if request.user.role != "ADMIN":
-            return Response(
-                {"detail": "You do not have permission to perform this action."},
-                status=403,
-            )
-    
         vehicle = self.get_object()
-    
-        quantity = request.data.get("quantity", 0)
-    
+
+        serializer = RestockSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
         updated_vehicle = VehicleService.restock(
             vehicle,
-            int(quantity),
+            serializer.validated_data["quantity"],
         )
-    
-        serializer = self.get_serializer(updated_vehicle)
-    
-        return Response(serializer.data)
+
+        return Response(
+            VehicleSerializer(updated_vehicle).data
+        )
