@@ -211,3 +211,13 @@ Help me identify important negative test cases for JWT login using Django REST F
 ### How I used it
 
 Reviewed common authentication failure scenarios and added tests to verify that login fails with an incorrect password or a non-existent user while returning appropriate validation errors.
+
+---
+
+## Prompt 23
+
+Help me organize the Vehicles application using a scalable Django structure before implementing the business logic.
+
+### How I used it
+
+Created a dedicated application with separate modules for serializers, services, permissions, URLs, and tests to keep the project maintainable as more inventory features are added.
