@@ -29,6 +29,11 @@ REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": (
         "django_filters.rest_framework.DjangoFilterBackend",
     ),
+    "DEFAULT_SCHEMA_CLASS": (
+
+        "drf_spectacular.openapi.AutoSchema"
+
+    ),
 }
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
@@ -55,6 +60,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     "django_filters",
 
+    "corsheaders",
+    "drf_spectacular",
+
     "rest_framework",
     "apps.accounts",
     "apps.vehicles",
@@ -63,6 +71,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    "corsheaders.middleware.CorsMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -148,3 +157,19 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = "accounts.User"
 
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",   # React (Create React App)
+    "http://127.0.0.1:3000",
+    "http://localhost:5173",   # React (Vite)
+    "http://127.0.0.1:5173",
+]
+
+SPECTACULAR_SETTINGS = {
+
+    "TITLE": "Car Dealership Inventory API",
+
+    "DESCRIPTION": "Backend API for the Car Dealership Inventory System.",
+
+    "VERSION": "1.0.0",
+
+}

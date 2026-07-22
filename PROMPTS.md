@@ -302,3 +302,13 @@ Help me implement the vehicle restock endpoint using a service layer while follo
 ### How I used it
 
 Started with a failing test for vehicle restocking, implemented the business logic in a dedicated service class, reused DRF action-based routing, and validated both administrator authorization and restock quantity.
+
+---
+
+## Prompt 32
+
+Help me implement the vehicle restock endpoint using Django REST Framework while following Test-Driven Development.
+
+### How I used it
+
+Implemented administrator-only vehicle restocking using a dedicated serializer for input validation, a service layer for inventory updates, and comprehensive tests covering successful restocking, unauthorized access, and invalid quantities.
