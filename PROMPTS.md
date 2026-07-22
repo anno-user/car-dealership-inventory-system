@@ -350,3 +350,16 @@ Help me build the React frontend for the vehicle management module that integrat
 ### How I used it
 
 Implemented vehicle listing, search, create, edit, delete, purchase, and restock features using React Query, Axios, and a feature-based folder structure. This included integrating custom DRF actions and automatic cache invalidation after mutations.
+
+## Prompt 37
+
+Implement a production-style current user flow using a dedicated `/api/auth/me/` endpoint instead of storing user details in local storage.
+
+### How I used it
+
+- Added a protected `GET /api/auth/me/` endpoint to return the authenticated user's profile.
+- Created a `useCurrentUser` React Query hook to fetch and cache the current user.
+- Displayed the logged-in user's name and role in the navigation bar.
+- Implemented role-based UI by showing Restock and Delete actions only to administrators.
+- Kept authentication and authorization separate by continuing to use JWT only for authentication while retrieving user profile data from the backend.
+- Fixed the logout flow by redirecting users to the login page after clearing authentication tokens.

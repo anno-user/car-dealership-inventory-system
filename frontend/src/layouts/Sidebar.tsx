@@ -20,11 +20,6 @@ export default function Sidebar() {
             path: "/vehicles",
             icon: Car,
         },
-        {
-            name: "Users",
-            path: "/users",
-            icon: Users,
-        },
     ];
 
     return (
@@ -64,13 +59,7 @@ export default function Sidebar() {
                 })}
             </nav>
 
-            <div className="border-t border-gray-200 p-5">
-                <button className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-gray-700 transition hover:bg-gray-100">
-                    <LogOut size={18} />
-
-                    Logout
-                </button>
-            </div>
+            
         </aside>
     );
 }

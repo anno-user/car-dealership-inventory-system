@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 
 import type { Vehicle } from "../types";
-
+import { useCurrentUser } from "../../auth/hooks/useCurrentUser";
 type Props = {
     vehicle: Vehicle;
     onEdit: (vehicle: Vehicle) => void;
@@ -24,6 +24,8 @@ export default function VehicleActions({
 }: Props) {
     const iconStyle =
         "rounded-lg p-2 transition hover:bg-gray-100";
+    const { data: user } = useCurrentUser();
+    const isAdmin = user?.role === "ADMIN";
 
     return (
         <div className="flex gap-2">
@@ -43,21 +45,41 @@ export default function VehicleActions({
                 <ShoppingCart size={18} />
             </button>
 
-            <button
-                className={iconStyle}
-                onClick={() => onRestock(vehicle.id)}
-                title="Restock"
-            >
-                <PackagePlus size={18} />
-            </button>
+            {isAdmin && (
 
-            <button
-                className={`${iconStyle} text-red-600 hover:bg-red-50`}
-                onClick={() => onDelete(vehicle.id)}
-                title="Delete"
-            >
-                <Trash2 size={18} />
-            </button>
+                <button
+
+                    className={iconStyle}
+
+                    onClick={() => onRestock(vehicle.id)}
+
+                    title="Restock"
+
+                >
+                
+                    <PackagePlus size={18} />
+
+                </button>
+
+            )}
+
+            {isAdmin && (
+
+                <button
+                        
+                    className={`${iconStyle} text-red-600 hover:bg-red-50`}
+                        
+                    onClick={() => onDelete(vehicle.id)}
+                        
+                    title="Delete"
+                        
+                >
+                
+                    <Trash2 size={18} />
+                        
+                </button>
+            
+            )}
         </div>
     );
 }

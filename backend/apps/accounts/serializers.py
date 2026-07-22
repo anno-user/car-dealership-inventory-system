@@ -85,3 +85,15 @@ class LoginSerializer(serializers.Serializer):
                 "role": user.role,
             },
         }
+
+
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = (
+            "id",
+            "email",
+            "first_name",
+            "last_name",
+            "role",
+        )
