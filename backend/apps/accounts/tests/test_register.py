@@ -43,3 +43,19 @@ def test_registration_fails_when_email_already_exists():
     response = client.post("/api/auth/register/", payload, format="json")
 
     assert response.status_code == 400
+
+@pytest.mark.django_db
+def test_registration_fails_with_invalid_email():
+    client = APIClient()
+
+    payload = {
+        "email": "invalid-email",
+        "password": "Password@123",
+        "first_name": "John",
+        "last_name": "Snow",
+    }
+
+    response = client.post("/api/auth/register/", payload, format="json")
+
+    assert response.status_code == 400
+    assert "email" in response.data

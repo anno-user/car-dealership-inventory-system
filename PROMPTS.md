@@ -181,3 +181,13 @@ Help me refactor the registration feature by moving user creation logic from the
 ### How I used it
 
 Refactored the registration flow by moving user creation logic into a serializer using the `create()` method and Django's `create_user()` API. This improved separation of concerns while keeping all existing tests passing.
+
+---
+
+## Prompt 20
+
+Help me implement duplicate email validation for user registration using Django REST Framework serializers while following the TDD workflow.
+
+### How I used it
+
+Started by writing a failing test for duplicate email registration. Instead of catching a database exception, I implemented field-level validation in the serializer using `validate_email()`, allowing Django REST Framework to return a proper `400 Bad Request` response.
