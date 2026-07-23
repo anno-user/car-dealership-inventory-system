@@ -7,6 +7,7 @@ import Button from "../../../components/ui/Button";
 import AuthLayout from "../components/AuthLayout";
 import AuthCard from "../components/AuthCard";
 
+
 import { useRegister } from "../hooks/useRegister";
 
 export default function RegisterPage() {

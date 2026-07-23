@@ -378,3 +378,17 @@ Improve the frontend user experience of the Car Dealership Inventory System by r
 - Standardized React Query mutation hooks to invalidate cached vehicle data and display toast notifications on success and failure.
 - Improved the dashboard by adding statistics cards, recent vehicles, and quick actions using existing APIs.
 - Continued following a feature-based architecture and reusable UI component design.
+
+
+## Prompt 39
+
+Redesign the authentication module using a reusable feature-based architecture.
+
+### How I used it
+
+- Created a reusable AuthLayout and AuthCard.
+- Redesigned the Login page with a modern monochrome UI.
+- Added a Register page using shared components.
+- Connected the frontend to the Django registration endpoint.
+- Improved navigation between Login and Register.
+- Continued following reusable component and feature-based architecture.
