@@ -6,35 +6,19 @@ import { useCurrentUser } from "../features/auth/hooks/useCurrentUser";
 
 export default function Navbar() {
     const navigate = useNavigate();
-    const { logout } = useAuth();
 
-    const { data: user, isLoading } = useCurrentUser();
+    const { logout } = useAuth();
+    const { data: user } = useCurrentUser();
 
     const handleLogout = () => {
         logout();
-        navigate("/login", {
-            replace: true,
-        });
+        navigate("/login", { replace: true });
     };
 
     return (
-        <header className="flex h-20 items-center justify-between border-b border-gray-200 bg-white px-10">
-            <div>
-                <h2 className="text-2xl font-semibold text-gray-900">
-                    Vehicle Management
-                </h2>
-
-                <p className="text-sm text-gray-500">
-                    Manage your dealership inventory.
-                </p>
-            </div>
-
-            <div className="flex items-center gap-6">
-                {isLoading ? (
-                    <p className="text-sm text-gray-500">
-                        Loading...
-                    </p>
-                ) : user ? (
+        <header className="flex h-20 items-center justify-end border-b border-gray-200 bg-white px-10">
+            <div className="flex items-center gap-5">
+                {user && (
                     <div className="flex items-center gap-3">
                         <Avatar
                             name={`${user.first_name} ${user.last_name}`}
@@ -52,10 +36,6 @@ export default function Navbar() {
                             </p>
                         </div>
                     </div>
-                ) : (
-                    <p className="text-sm text-red-500">
-                        User not found
-                    </p>
                 )}
 
                 <button

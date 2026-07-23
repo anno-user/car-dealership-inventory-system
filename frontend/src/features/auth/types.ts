@@ -16,3 +16,10 @@ export interface LoginResponse {
     refresh: string;
     user: User;
 }
+
+export interface RegisterRequest {
+    first_name: string;
+    last_name: string;
+    email: string;
+    password: string;
+}

@@ -3,9 +3,10 @@ import { createBrowserRouter } from "react-router-dom";
 import AuthLayout from "../layouts/AuthLayout";
 import DashboardLayout from "../layouts/DashboardLayout";
 import DashboardPage from "../features/dashboard/pages/DashboardPage";
-import LoginPage from "../pages/LoginPage";
+import LoginPage from "../features/auth/pages/LoginPage";
 import ProtectedRoute from "../features/auth/ProtectedRoute";
 import VehiclePage from "../features/vehicles/pages/VehiclePage";
+import RegisterPage from "../features/auth/pages/RegisterPage";
 export const router = createBrowserRouter([
     {
         element: <AuthLayout />,
@@ -13,6 +14,13 @@ export const router = createBrowserRouter([
             {
                 path: "/login",
                 element: <LoginPage />,
+            },
+            {
+
+            path: "/register",
+
+            element: <RegisterPage />,
+
             },
         ],
     },

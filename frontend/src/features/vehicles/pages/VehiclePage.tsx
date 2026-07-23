@@ -2,18 +2,22 @@ import { useState } from "react";
 
 import PageHeader from "../../../components/ui/PageHeader";
 import Button from "../../../components/ui/Button";
+import ConfirmModal from "../../../components/ui/ConfirmModal";
 
 import SearchBar from "../components/SearchBar";
+import FilterBar from "../components/FilterBar";
 import VehicleTable from "../components/VehicleTable";
 import VehicleModal from "../components/VehicleModal";
 import RestockModal from "../components/RestockModal";
+
 import { useVehicles } from "../hooks/useVehicles";
+import { useVehicleFilters } from "../hooks/useVehicleFilters";
 import { useCreateVehicle } from "../hooks/useCreateVehicle";
 import { useUpdateVehicle } from "../hooks/useUpdateVehicle";
 import { useDeleteVehicle } from "../hooks/useDeleteVehicle";
 import { usePurchaseVehicle } from "../hooks/usePurchaseVehicle";
 import { useRestockVehicle } from "../hooks/useRestockVehicle";
-import ConfirmModal from "../../../components/ui/ConfirmModal";
+
 import type { Vehicle, VehiclePayload } from "../types";
 
 export default function VehiclePage() {
@@ -25,21 +29,30 @@ export default function VehiclePage() {
     const purchaseVehicle = usePurchaseVehicle();
     const restockVehicle = useRestockVehicle();
 
+    // Search & Filters
     const [search, setSearch] = useState("");
+    const [category, setCategory] = useState("");
+    const [stock, setStock] = useState("");
+    const [sort, setSort] = useState("");
+
+    // Modals
     const [showModal, setShowModal] = useState(false);
     const [editingVehicle, setEditingVehicle] =
         useState<Vehicle | null>(null);
+
     const [vehicleToDelete, setVehicleToDelete] =
-    useState<Vehicle | null>(null);
+        useState<Vehicle | null>(null);
+
     const [vehicleToRestock, setVehicleToRestock] =
         useState<Vehicle | null>(null);
 
-    const filteredVehicles =
-        data?.filter((vehicle) =>
-            `${vehicle.make} ${vehicle.model}`
-                .toLowerCase()
-                .includes(search.toLowerCase())
-        ) ?? [];
+    const filteredVehicles = useVehicleFilters({
+        vehicles: data ?? [],
+        search,
+        category,
+        stock,
+        sort,
+    });
 
     const handleSubmit = (formData: VehiclePayload) => {
         if (editingVehicle) {
@@ -64,9 +77,13 @@ export default function VehiclePage() {
         }
     };
 
-    if (isLoading) return <h2>Loading vehicles...</h2>;
+    if (isLoading) {
+        return <h2>Loading vehicles...</h2>;
+    }
 
-    if (error) return <h2>Failed to load vehicles.</h2>;
+    if (error) {
+        return <h2>Failed to load vehicles.</h2>;
+    }
 
     return (
         <>
@@ -89,6 +106,21 @@ export default function VehiclePage() {
                 onChange={setSearch}
             />
 
+            <FilterBar
+                category={category}
+                stock={stock}
+                sort={sort}
+                onCategoryChange={setCategory}
+                onStockChange={setStock}
+                onSortChange={setSort}
+                onReset={() => {
+                    setSearch("");
+                    setCategory("");
+                    setStock("");
+                    setSort("");
+                }}
+            />
+
             <VehicleTable
                 vehicles={filteredVehicles}
                 onEdit={(vehicle) => {
@@ -99,7 +131,7 @@ export default function VehiclePage() {
                     const vehicle = filteredVehicles.find(
                         (v) => v.id === id
                     );
-                
+
                     if (vehicle) {
                         setVehicleToDelete(vehicle);
                     }
@@ -111,7 +143,7 @@ export default function VehiclePage() {
                     const vehicle = filteredVehicles.find(
                         (v) => v.id === id
                     );
-                
+
                     if (vehicle) {
                         setVehicleToRestock(vehicle);
                     }
@@ -127,6 +159,7 @@ export default function VehiclePage() {
                 }}
                 onSubmit={handleSubmit}
             />
+
             <ConfirmModal
                 open={!!vehicleToDelete}
                 title="Delete Vehicle"
@@ -135,7 +168,7 @@ export default function VehiclePage() {
                 onClose={() => setVehicleToDelete(null)}
                 onConfirm={() => {
                     if (!vehicleToDelete) return;
-                
+
                     deleteVehicle.mutate(vehicleToDelete.id, {
                         onSuccess: () => {
                             setVehicleToDelete(null);
@@ -143,6 +176,7 @@ export default function VehiclePage() {
                     });
                 }}
             />
+
             <RestockModal
                 open={!!vehicleToRestock}
                 vehicleName={
@@ -151,10 +185,12 @@ export default function VehiclePage() {
                         : ""
                 }
                 loading={restockVehicle.isPending}
-                onClose={() => setVehicleToRestock(null)}
+                onClose={() => {
+                    setVehicleToRestock(null);
+                }}
                 onSubmit={(quantity) => {
                     if (!vehicleToRestock) return;
-                
+
                     restockVehicle.mutate(
                         {
                             id: vehicleToRestock.id,

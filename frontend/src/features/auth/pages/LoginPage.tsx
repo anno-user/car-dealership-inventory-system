@@ -1,10 +1,13 @@
 import { FormEvent, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
-import { useLogin } from "../features/auth/hooks/useLogin";
-import { useNavigate } from "react-router-dom";
-import Card from "../components/ui/Card";
-import Input from "../components/ui/Input";
-import Button from "../components/ui/Button";
+import Input from "../../../components/ui/Input";
+import Button from "../../../components/ui/Button";
+
+import AuthLayout from "../components/AuthLayout";
+import AuthCard from "../components/AuthCard";
+
+import { useLogin } from "../hooks/useLogin";
 
 export default function LoginPage() {
     const navigate = useNavigate();
@@ -30,75 +33,57 @@ export default function LoginPage() {
     };
 
     return (
-
-        <div
-
-            style={{
-
-                maxWidth: "400px",
-
-                margin: "100px auto",
-
-            }}
-
-        >
-
-            <h1>Login</h1>
-
-            <Card>
-
-                <form onSubmit={handleSubmit}>
-
+        <AuthLayout>
+            <AuthCard
+                title="Welcome Back"
+                subtitle="Sign in to continue"
+            >
+                <form
+                    onSubmit={handleSubmit}
+                    className="space-y-5"
+                >
                     <Input
-
                         label="Email"
-
                         type="email"
-
+                        placeholder="Enter your email"
                         value={email}
-
                         onChange={(e) =>
-
                             setEmail(e.target.value)
-
                         }
-
                     />
 
                     <Input
-
                         label="Password"
-
                         type="password"
-
+                        placeholder="Enter your password"
                         value={password}
-
                         onChange={(e) =>
-
                             setPassword(e.target.value)
-
                         }
-
                     />
 
                     <Button
-
                         type="submit"
-
-                       
-
+                        loading={loginMutation.isPending}
+                        className="w-full"
                     >
-
                         Sign In
-
                     </Button>
-
                 </form>
 
-            </Card>
+                <div className="mt-8 border-t border-gray-200 pt-6 text-center">
+                    <p className="text-sm text-gray-500">
+                        Don't have an account?
+                    </p>
 
-        </div>
-
+                    <Link
+                        to="/register"
+                        className="mt-2 inline-block font-medium text-black transition hover:underline"
+                    >
+                        Create Account
+                    </Link>
+                </div>
+            </AuthCard>
+        </AuthLayout>
     );
-
 }

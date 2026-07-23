@@ -1,14 +1,22 @@
-import type { ReactNode } from "react";
+import type {
+    HTMLAttributes,
+    ReactNode,
+} from "react";
 
-type Props = {
+type Props = HTMLAttributes<HTMLDivElement> & {
     children: ReactNode;
 };
 
 export default function Card({
     children,
+    className = "",
+    ...props
 }: Props) {
     return (
-        <div className="rounded-xl bg-white p-6 shadow">
+        <div
+            {...props}
+            className={`rounded-xl border border-gray-200 bg-white ${className}`}
+        >
             {children}
         </div>
     );

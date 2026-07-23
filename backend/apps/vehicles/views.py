@@ -63,3 +63,4 @@ class VehicleViewSet(viewsets.ModelViewSet):
         return Response(
             VehicleSerializer(updated_vehicle).data
         )
+

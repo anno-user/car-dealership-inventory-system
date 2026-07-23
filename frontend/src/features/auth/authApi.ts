@@ -2,6 +2,7 @@ import api from "../../services/api";
 import type {
     LoginRequest,
     LoginResponse,
+    RegisterRequest,
 } from "../auth/types";
 
 export const login = async (
@@ -13,6 +14,17 @@ export const login = async (
     );
 
     return  response.data;
+};
+
+export const register = async (
+    data: RegisterRequest,
+) => {
+    const response = await api.post(
+        "/auth/register/",
+        data,
+    );
+
+    return response.data;
 };
 
 export const getCurrentUser = async () => {
